@@ -230,7 +230,7 @@ export function getPollWithVotes(pollId: number | bigint | string) {
   `).all(pollId) as PollVoteRow[];
 
   const formattedOptions = options.map((label: string | { label: string }, idx: number) => ({
-    label: typeof label === 'string' ? label : label.label || label,
+    text: typeof label === 'string' ? label : label.label || String(label),
     voters: votes
       .filter(v => v.option_index === idx)
       .map(v => ({ id: v.user_id, user_id: v.user_id, username: v.username, avatar: v.avatar, avatar_url: avatarUrl(v) })),
